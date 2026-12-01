@@ -23,19 +23,22 @@
 extern UART_HandleTypeDef huart2;
 extern uint8_t system_mode;
 extern cli_t cli;
+QueueHandle_t logQueue; 
 volatile uint32_t system_events = EVENT_EMPTY;  //avoid optimizing it by compiler
 QueueHandle_t sensorQueue;
 QueueHandle_t rx_uartQueue;
 void sensor_task(void *pvParameters);
 void control_task(void *pvParameters);
 void cli_task(void *pvParameters);
+void logger_task(void *pvParameters);
 
 int main(void)
 {
 	rx_uartQueue = xQueueCreate(DATA_BUFFER_SIZE, sizeof(uint8_t));
     sensorQueue = xQueueCreate(10, sizeof(SensorData_t));
+	logQueue = xQueueCreate(LOG_QUEUE_LENGTH, LOG_MESSAGE_MAX_LEN);
 
-    if (rx_uartQueue == NULL || sensorQueue == NULL)
+    if (rx_uartQueue == NULL || sensorQueue == NULL || logQueue == NULL)
     {
         Error_handler();
     }
@@ -72,6 +75,15 @@ int main(void)
 		512,
 		NULL,
 		1,
+		NULL
+	);
+
+	xTaskCreate(
+		logger_task,
+		"Logger",
+		512,
+		NULL,
+		2,
 		NULL
 	);
 
@@ -266,4 +278,17 @@ void cli_task(void *pvParameters)
 			}
 		}
 	}
+}
+
+void logger_task(void *pvParameters)
+{
+	while(1)
+	{
+		char log_message[LOG_MESSAGE_MAX_LEN];
+		if (xQueueReceive(logQueue, log_message, portMAX_DELAY) == pdPASS)
+		{
+			HAL_UART_Transmit(&huart2, (uint8_t *)log_message, strlen(log_message), HAL_MAX_DELAY);
+		}
+	}
+
 }

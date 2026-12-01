@@ -7,9 +7,12 @@
 #include "logger.h"
 #include "system_mode.h"
 #include "main_app.h"
+#include "queue.h"
+
 extern uint8_t system_mode;
 extern UART_HandleTypeDef huart2;
 extern const char *system_mode_str[];
+extern QueueHandle_t logQueue; 
 
 static const char *log_level_str[] =
 {
@@ -48,7 +51,8 @@ static void log_message(const log_level_t level, const char* format, va_list arg
              timestamp,
 			 in_message);
 
-    HAL_UART_Transmit(&huart2,(uint8_t *)log_message, strlen(log_message), HAL_MAX_DELAY);
+	xQueueSend(logQueue, log_message, portMAX_DELAY);
+
 }
 
 void log_info(const char *format, ...)

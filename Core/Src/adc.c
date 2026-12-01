@@ -27,13 +27,14 @@ float ADC_Convert_To_Temperature()
 	uint16_t adc_value = ADC_Read(ADC_CHANNEL_TEMPERATURE);
 	// Convert ADC value to temperature in Celsius
 	float voltage = ((float)adc_value * 3.3f) / 4095.0f;
+	log_debug("Temperature is: %.2f °C", voltage*100.0f);
 	return voltage * 100.0f;
 }
 
 uint16_t ADC_Convert_To_Light()
 {
 	uint16_t adc_value = ADC_Read(ADC_CHANNEL_LIGHT);
-	//log_debug("Light Value is: %u", adc_value);
+	log_debug("Light Value is: %u", adc_value);
 
 	return adc_value;
 }

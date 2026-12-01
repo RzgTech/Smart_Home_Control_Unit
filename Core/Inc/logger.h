@@ -13,6 +13,7 @@
 #include "stdarg.h"
 
 #define LOG_MESSAGE_MAX_LEN		200
+#define LOG_QUEUE_LENGTH		10
 
 typedef enum
 {
