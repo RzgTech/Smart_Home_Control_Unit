@@ -24,7 +24,6 @@ extern UART_HandleTypeDef huart2;
 extern uint8_t system_mode;
 extern cli_t cli;
 QueueHandle_t logQueue; 
-volatile uint32_t system_events = EVENT_EMPTY;  //avoid optimizing it by compiler
 QueueHandle_t sensorQueue;
 QueueHandle_t rx_uartQueue;
 void sensor_task(void *pvParameters);
@@ -34,6 +33,7 @@ void logger_task(void *pvParameters);
 
 int main(void)
 {
+
 	rx_uartQueue = xQueueCreate(DATA_BUFFER_SIZE, sizeof(uint8_t));
     sensorQueue = xQueueCreate(10, sizeof(SensorData_t));
 	logQueue = xQueueCreate(LOG_QUEUE_LENGTH, LOG_MESSAGE_MAX_LEN);
@@ -182,7 +182,6 @@ void control_task(void *pvParameters)
             switch (received_data.type)
             {
                 case SENSOR_TEMPERATURE:
-
                     fan_control_auto(
                         (uint16_t)received_data.data.temperature
                     );
@@ -194,7 +193,6 @@ void control_task(void *pvParameters)
                     break;
 
                 case SENSOR_LIGHT:
-
                     light_relay_control_auto(
                         received_data.data.light_value
                     );

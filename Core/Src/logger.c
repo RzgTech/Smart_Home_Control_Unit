@@ -13,6 +13,7 @@ extern uint8_t system_mode;
 extern UART_HandleTypeDef huart2;
 extern const char *system_mode_str[];
 extern QueueHandle_t logQueue; 
+extern volatile char* current_event;
 
 static const char *log_level_str[] =
 {

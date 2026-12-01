@@ -8,7 +8,6 @@
 #include "light_relay.h"
 
 uint8_t curr_relay_state = RELAY_OFF;
-
 uint8_t light_relay_decision(uint16_t light_value)
 {
 	uint8_t light_relay_status;
