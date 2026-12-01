@@ -43,49 +43,65 @@ int main(void)
         Error_handler();
     }
 	system_Init();
-	xTaskCreate(
+	
+	if (xTaskCreate(
 		welcome_task, 
 		"welcome_task", 
 		512, 
 		NULL, 
 		tskIDLE_PRIORITY + 1, 
-		NULL);
+		NULL) != pdPASS)
+	{
+		Error_handler();
+	}
 
-	xTaskCreate(
+	if (xTaskCreate(
         sensor_task,
         "Sensor",
         512,
         NULL,
         1,
         NULL
-    );
+    ) != pdPASS)
+	{
+		Error_handler();
+	}
 
-	xTaskCreate(
+	if (xTaskCreate(
 		control_task,
 		"Control",
 		512,
 		NULL,
 		2,
 		NULL
-	);
+	) != pdPASS)
+	{
+		Error_handler();
+	}
 
-	xTaskCreate(
+	if (xTaskCreate(
 		cli_task,
 		"CLI",
 		512,
 		NULL,
 		1,
 		NULL
-	);
+	) != pdPASS)
+	{
+		Error_handler();
+	}
 
-	xTaskCreate(
+	if (xTaskCreate(
 		logger_task,
 		"Logger",
 		512,
 		NULL,
 		2,
 		NULL
-	);
+	) != pdPASS)
+	{
+		Error_handler();
+	}
 
 	vTaskStartScheduler();
 	
