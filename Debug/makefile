@@ -10,6 +10,22 @@ RM := rm -rf
 # All of the sources participating in the build are defined here
 -include sources.mk
 -include Drivers/STM32F4xx_HAL_Driver/Src/subdir.mk
+-include Core/ThirdParty/lwIP/src/netif/subdir.mk
+-include Core/ThirdParty/lwIP/src/core/ipv6/subdir.mk
+-include Core/ThirdParty/lwIP/src/core/ipv4/subdir.mk
+-include Core/ThirdParty/lwIP/src/core/subdir.mk
+-include Core/ThirdParty/lwIP/src/apps/tftp/subdir.mk
+-include Core/ThirdParty/lwIP/src/apps/sntp/subdir.mk
+-include Core/ThirdParty/lwIP/src/apps/snmp/subdir.mk
+-include Core/ThirdParty/lwIP/src/apps/smtp/subdir.mk
+-include Core/ThirdParty/lwIP/src/apps/netbiosns/subdir.mk
+-include Core/ThirdParty/lwIP/src/apps/mqtt/subdir.mk
+-include Core/ThirdParty/lwIP/src/apps/mdns/subdir.mk
+-include Core/ThirdParty/lwIP/src/apps/lwiperf/subdir.mk
+-include Core/ThirdParty/lwIP/src/apps/http/subdir.mk
+-include Core/ThirdParty/lwIP/src/apps/altcp_tls/subdir.mk
+-include Core/ThirdParty/lwIP/src/api/subdir.mk
+-include Core/ThirdParty/lwIP/port/subdir.mk
 -include Core/ThirdParty/FreeRTOS/portable/MemMang/subdir.mk
 -include Core/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F/subdir.mk
 -include Core/ThirdParty/FreeRTOS/subdir.mk

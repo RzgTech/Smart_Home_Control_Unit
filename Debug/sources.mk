@@ -27,5 +27,21 @@ Core/Startup \
 Core/ThirdParty/FreeRTOS \
 Core/ThirdParty/FreeRTOS/portable/GCC/ARM_CM4F \
 Core/ThirdParty/FreeRTOS/portable/MemMang \
+Core/ThirdParty/lwIP/port \
+Core/ThirdParty/lwIP/src/api \
+Core/ThirdParty/lwIP/src/apps/altcp_tls \
+Core/ThirdParty/lwIP/src/apps/http \
+Core/ThirdParty/lwIP/src/apps/lwiperf \
+Core/ThirdParty/lwIP/src/apps/mdns \
+Core/ThirdParty/lwIP/src/apps/mqtt \
+Core/ThirdParty/lwIP/src/apps/netbiosns \
+Core/ThirdParty/lwIP/src/apps/smtp \
+Core/ThirdParty/lwIP/src/apps/snmp \
+Core/ThirdParty/lwIP/src/apps/sntp \
+Core/ThirdParty/lwIP/src/apps/tftp \
+Core/ThirdParty/lwIP/src/core \
+Core/ThirdParty/lwIP/src/core/ipv4 \
+Core/ThirdParty/lwIP/src/core/ipv6 \
+Core/ThirdParty/lwIP/src/netif \
 Drivers/STM32F4xx_HAL_Driver/Src \
 
