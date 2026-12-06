@@ -30,6 +30,7 @@ void sensor_task(void *pvParameters);
 void control_task(void *pvParameters);
 void cli_task(void *pvParameters);
 void logger_task(void *pvParameters);
+void tcpip_init_done(void *argument);
 
 int main(void)
 {
@@ -37,6 +38,7 @@ int main(void)
 	rx_uartQueue = xQueueCreate(DATA_BUFFER_SIZE, sizeof(uint8_t));
     sensorQueue = xQueueCreate(10, sizeof(SensorData_t));
 	logQueue = xQueueCreate(LOG_QUEUE_LENGTH, LOG_MESSAGE_MAX_LEN);
+	tcpip_init(tcpip_init_done, NULL);
 
     if (rx_uartQueue == NULL || sensorQueue == NULL || logQueue == NULL)
     {
@@ -110,15 +112,6 @@ int main(void)
 	return 0;
 }
 
-void test_task(void *pvParameters)
-{
-	while(1)
-	{
-		printmsg("Test task running...\r\n");
-		vTaskDelay(pdMS_TO_TICKS(1000)); // Delay for 1 second
-	}
-}
-
 void welcome_task(void)
 {
 	printmsg("Control Home Unit\r\n");
@@ -130,6 +123,7 @@ void welcome_task(void)
 
 void sensor_task(void *pvParameters)
 {
+
     TickType_t last_temp_sample = xTaskGetTickCount();
     TickType_t last_light_sample = xTaskGetTickCount();
 
@@ -305,4 +299,9 @@ void logger_task(void *pvParameters)
 		}
 	}
 
+}
+
+void tcpip_init_done(void *argument)
+{
+    log_info("lwIP TCP/IP initialization completed");
 }

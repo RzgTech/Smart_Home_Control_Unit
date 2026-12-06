@@ -31,6 +31,9 @@
  */
 #ifndef LWIP_LWIPOPTS_H
 #define LWIP_LWIPOPTS_H
+#include <stdlib.h>
+
+#define LWIP_RAND() ((u32_t)rand())
 
 #ifdef LWIP_OPTTEST_FILE
 #include "lwipopts_test.h"
@@ -38,6 +41,7 @@
 
 #define LWIP_IPV4                  1
 #define LWIP_IPV6                  0
+#define TCPIP_MBOX_SIZE 		     8
 
 #define NO_SYS                     0
 #define TCPIP_THREAD_NAME          "tcpip"

@@ -1,7 +1,7 @@
-../Core/Src/main_app.c:34:5:main	9
-../Core/Src/main_app.c:113:6:test_task	1
-../Core/Src/main_app.c:122:6:welcome_task	1
-../Core/Src/main_app.c:131:6:sensor_task	4
-../Core/Src/main_app.c:184:6:control_task	5
-../Core/Src/main_app.c:225:6:cli_task	12
-../Core/Src/main_app.c:297:6:logger_task	2
+../Core/Src/main_app.c:35:5:main	9
+../Core/Src/main_app.c:115:6:welcome_task	1
+../Core/Src/main_app.c:124:6:sensor_task	4
+../Core/Src/main_app.c:178:6:control_task	5
+../Core/Src/main_app.c:219:6:cli_task	12
+../Core/Src/main_app.c:291:6:logger_task	2
+../Core/Src/main_app.c:304:6:tcpip_init_done	1
