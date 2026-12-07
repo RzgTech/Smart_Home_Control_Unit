@@ -5,6 +5,15 @@
 #include "lwip/ip4_addr.h"
 #include "lwip/pbuf.h"
 #include "lwip/etharp.h"
+#include "FreeRTOS.h"
+#include "semphr.h"
+
+typedef struct
+{
+    SemaphoreHandle_t semaphore;
+    err_t result;
+
+} netif_init_context_t;
 
 static struct netif test_netif;
 
@@ -13,7 +22,6 @@ static err_t test_netif_linkoutput(struct netif *netif, struct pbuf *p)
     /* Packet transmission not implemented yet */
     LWIP_UNUSED_ARG(netif);
     LWIP_UNUSED_ARG(p);
-
 
     return ERR_IF;
 }
@@ -54,7 +62,6 @@ static err_t test_netif_init(struct netif *netif)
 static err_t test_netif_input(struct pbuf *p, struct netif *netif)
 {
     /* No packet reception implemented yet */
-    LWIP_UNUSED_ARG(p);
     LWIP_UNUSED_ARG(netif);
 
     pbuf_free(p);
@@ -64,6 +71,8 @@ static err_t test_netif_input(struct pbuf *p, struct netif *netif)
 
 static void register_test_netif(void *arg)
 {
+    netif_init_context_t *context = (netif_init_context_t *)arg;
+
     ip4_addr_t ipaddr;
     ip4_addr_t netmask;
     ip4_addr_t gateway;
@@ -83,25 +92,51 @@ static void register_test_netif(void *arg)
                   test_netif_input) == NULL)
     {
         /* Registration failed */
-        return;
+        context->result = ERR_IF;
+    }
+    else
+    {
+        netif_set_default(&test_netif);
+        netif_set_up(&test_netif);
+        context->result = ERR_OK;
     }
 
-    /* Set as default network interface */
-    netif_set_default(&test_netif);
+        /* Notify the network initialization task */
+    xSemaphoreGive(context->semaphore);
 
-    /* Bring interface up */
-    netif_set_up(&test_netif);
 }
 
-void network_interface_init(void)
+err_t network_interface_init(void)
 {
-    err_t err;
-
-    err = tcpip_callback(register_test_netif, NULL);
-
+    netif_init_context_t context;
+    /* Create binary semaphore */
+    context.semaphore = xSemaphoreCreateBinary();
+    if (context.semaphore == NULL)
+    {
+        return ERR_MEM;
+    }
+    context.result = ERR_IF;
+    
+    /* Schedule interface registration */
+    err_t err = tcpip_callback(register_test_netif, &context);
     if (err != ERR_OK)
     {
-        /* Failed to enqueue registration callback */
-        return;
+        vSemaphoreDelete(context.semaphore);
+        return err;
     }
+
+    /* Wait until TCP/IP thread completes registration */
+    if (xSemaphoreTake(context.semaphore, portMAX_DELAY) != pdTRUE)
+    {
+        vSemaphoreDelete(context.semaphore);
+        return ERR_TIMEOUT;
+    }
+
+    /* Retrieve registration result */
+    err = context.result;
+
+    /* Release semaphore resources */
+    vSemaphoreDelete(context.semaphore);
+
+    return err;
 }
