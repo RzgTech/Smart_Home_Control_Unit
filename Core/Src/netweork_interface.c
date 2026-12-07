@@ -4,8 +4,19 @@
 #include "lwip/tcpip.h"
 #include "lwip/ip4_addr.h"
 #include "lwip/pbuf.h"
+#include "lwip/etharp.h"
 
 static struct netif test_netif;
+
+static err_t test_netif_linkoutput(struct netif *netif, struct pbuf *p)
+{
+    /* Packet transmission not implemented yet */
+    LWIP_UNUSED_ARG(netif);
+    LWIP_UNUSED_ARG(p);
+
+
+    return ERR_IF;
+}
 
 static err_t test_netif_init(struct netif *netif)
 {
@@ -32,12 +43,19 @@ static err_t test_netif_init(struct netif *netif)
                    NETIF_FLAG_ETHARP |
                    NETIF_FLAG_LINK_UP;
 
+    /* IPv4 output function */
+    netif->output = etharp_output;
+    /* Link-layer output function */
+    netif->linkoutput = test_netif_linkoutput;
+
     return ERR_OK;
 }
 
 static err_t test_netif_input(struct pbuf *p, struct netif *netif)
 {
     /* No packet reception implemented yet */
+    LWIP_UNUSED_ARG(p);
+    LWIP_UNUSED_ARG(netif);
 
     pbuf_free(p);
 
