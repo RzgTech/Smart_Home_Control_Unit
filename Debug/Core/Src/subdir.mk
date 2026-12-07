@@ -15,6 +15,7 @@ C_SRCS += \
 ../Core/Src/logger.c \
 ../Core/Src/main_app.c \
 ../Core/Src/msp.c \
+../Core/Src/netweork_interface.c \
 ../Core/Src/syscalls.c \
 ../Core/Src/system_config.c \
 ../Core/Src/system_mode.c \
@@ -33,6 +34,7 @@ OBJS += \
 ./Core/Src/logger.o \
 ./Core/Src/main_app.o \
 ./Core/Src/msp.o \
+./Core/Src/netweork_interface.o \
 ./Core/Src/syscalls.o \
 ./Core/Src/system_config.o \
 ./Core/Src/system_mode.o \
@@ -51,6 +53,7 @@ C_DEPS += \
 ./Core/Src/logger.d \
 ./Core/Src/main_app.d \
 ./Core/Src/msp.d \
+./Core/Src/netweork_interface.d \
 ./Core/Src/syscalls.d \
 ./Core/Src/system_config.d \
 ./Core/Src/system_mode.d \
@@ -66,7 +69,7 @@ Core/Src/%.o Core/Src/%.su Core/Src/%.cyclo: ../Core/Src/%.c Core/Src/subdir.mk
 clean: clean-Core-2f-Src
 
 clean-Core-2f-Src:
-	-$(RM) ./Core/Src/adc.cyclo ./Core/Src/adc.d ./Core/Src/adc.o ./Core/Src/adc.su ./Core/Src/alarm_light.cyclo ./Core/Src/alarm_light.d ./Core/Src/alarm_light.o ./Core/Src/alarm_light.su ./Core/Src/authentication.cyclo ./Core/Src/authentication.d ./Core/Src/authentication.o ./Core/Src/authentication.su ./Core/Src/command_parser.cyclo ./Core/Src/command_parser.d ./Core/Src/command_parser.o ./Core/Src/command_parser.su ./Core/Src/fan.cyclo ./Core/Src/fan.d ./Core/Src/fan.o ./Core/Src/fan.su ./Core/Src/it.cyclo ./Core/Src/it.d ./Core/Src/it.o ./Core/Src/it.su ./Core/Src/light_relay.cyclo ./Core/Src/light_relay.d ./Core/Src/light_relay.o ./Core/Src/light_relay.su ./Core/Src/logger.cyclo ./Core/Src/logger.d ./Core/Src/logger.o ./Core/Src/logger.su ./Core/Src/main_app.cyclo ./Core/Src/main_app.d ./Core/Src/main_app.o ./Core/Src/main_app.su ./Core/Src/msp.cyclo ./Core/Src/msp.d ./Core/Src/msp.o ./Core/Src/msp.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/system_config.cyclo ./Core/Src/system_config.d ./Core/Src/system_config.o ./Core/Src/system_config.su ./Core/Src/system_mode.cyclo ./Core/Src/system_mode.d ./Core/Src/system_mode.o ./Core/Src/system_mode.su ./Core/Src/system_stm32f4xx.cyclo ./Core/Src/system_stm32f4xx.d ./Core/Src/system_stm32f4xx.o ./Core/Src/system_stm32f4xx.su ./Core/Src/time_management.cyclo ./Core/Src/time_management.d ./Core/Src/time_management.o ./Core/Src/time_management.su ./Core/Src/uart_receiver.cyclo ./Core/Src/uart_receiver.d ./Core/Src/uart_receiver.o ./Core/Src/uart_receiver.su
+	-$(RM) ./Core/Src/adc.cyclo ./Core/Src/adc.d ./Core/Src/adc.o ./Core/Src/adc.su ./Core/Src/alarm_light.cyclo ./Core/Src/alarm_light.d ./Core/Src/alarm_light.o ./Core/Src/alarm_light.su ./Core/Src/authentication.cyclo ./Core/Src/authentication.d ./Core/Src/authentication.o ./Core/Src/authentication.su ./Core/Src/command_parser.cyclo ./Core/Src/command_parser.d ./Core/Src/command_parser.o ./Core/Src/command_parser.su ./Core/Src/fan.cyclo ./Core/Src/fan.d ./Core/Src/fan.o ./Core/Src/fan.su ./Core/Src/it.cyclo ./Core/Src/it.d ./Core/Src/it.o ./Core/Src/it.su ./Core/Src/light_relay.cyclo ./Core/Src/light_relay.d ./Core/Src/light_relay.o ./Core/Src/light_relay.su ./Core/Src/logger.cyclo ./Core/Src/logger.d ./Core/Src/logger.o ./Core/Src/logger.su ./Core/Src/main_app.cyclo ./Core/Src/main_app.d ./Core/Src/main_app.o ./Core/Src/main_app.su ./Core/Src/msp.cyclo ./Core/Src/msp.d ./Core/Src/msp.o ./Core/Src/msp.su ./Core/Src/netweork_interface.cyclo ./Core/Src/netweork_interface.d ./Core/Src/netweork_interface.o ./Core/Src/netweork_interface.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/system_config.cyclo ./Core/Src/system_config.d ./Core/Src/system_config.o ./Core/Src/system_config.su ./Core/Src/system_mode.cyclo ./Core/Src/system_mode.d ./Core/Src/system_mode.o ./Core/Src/system_mode.su ./Core/Src/system_stm32f4xx.cyclo ./Core/Src/system_stm32f4xx.d ./Core/Src/system_stm32f4xx.o ./Core/Src/system_stm32f4xx.su ./Core/Src/time_management.cyclo ./Core/Src/time_management.d ./Core/Src/time_management.o ./Core/Src/time_management.su ./Core/Src/uart_receiver.cyclo ./Core/Src/uart_receiver.d ./Core/Src/uart_receiver.o ./Core/Src/uart_receiver.su
 
 .PHONY: clean-Core-2f-Src
 
