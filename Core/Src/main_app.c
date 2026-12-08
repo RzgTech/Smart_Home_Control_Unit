@@ -16,6 +16,9 @@
 #include "logger.h"
 #include "adc.h"
 #include "queue.h"
+#include "network_interface.h"
+#include "lwip/tcpip.h"
+#include "semphr.h"
 
 
 #define LOW_POWER_MODE TRUE
@@ -30,7 +33,13 @@ void sensor_task(void *pvParameters);
 void control_task(void *pvParameters);
 void cli_task(void *pvParameters);
 void logger_task(void *pvParameters);
-void tcpip_init_done(void *argument);
+void network_initialization_task(void *pvParameters);
+static SemaphoreHandle_t tcpip_init_semaphore;
+
+static void tcpip_init_complete(void *arg)
+{
+    xSemaphoreGive(tcpip_init_semaphore);
+}
 
 int main(void)
 {
@@ -38,7 +47,6 @@ int main(void)
 	rx_uartQueue = xQueueCreate(DATA_BUFFER_SIZE, sizeof(uint8_t));
     sensorQueue = xQueueCreate(10, sizeof(SensorData_t));
 	logQueue = xQueueCreate(LOG_QUEUE_LENGTH, LOG_MESSAGE_MAX_LEN);
-	tcpip_init(tcpip_init_done, NULL);
 
     if (rx_uartQueue == NULL || sensorQueue == NULL || logQueue == NULL)
     {
@@ -99,6 +107,18 @@ int main(void)
 		512,
 		NULL,
 		2,
+		NULL
+	) != pdPASS)
+	{
+		Error_handler();
+	}
+
+	if (xTaskCreate(
+		network_initialization_task, 
+		"Network_Init", 
+		512, 
+		NULL, 
+		3, 
 		NULL
 	) != pdPASS)
 	{
@@ -301,7 +321,40 @@ void logger_task(void *pvParameters)
 
 }
 
-void tcpip_init_done(void *argument)
+void network_initialization_task(void *pvParameters)
 {
+	/* Create synchronization semaphore */
+    tcpip_init_semaphore = xSemaphoreCreateBinary();
+
+    if (tcpip_init_semaphore == NULL)
+    {
+        log_error("Failed to create TCP/IP initialization semaphore");
+        vTaskDelete(NULL);
+    }
+
+    /* Initialize lwIP */
+    tcpip_init(tcpip_init_complete, NULL);
+
+    /* Wait until lwIP initialization completes */
+    if (xSemaphoreTake(tcpip_init_semaphore, portMAX_DELAY) != pdTRUE)
+    {
+        log_error("TCP/IP initialization failed");
+        vSemaphoreDelete(tcpip_init_semaphore);
+        vTaskDelete(NULL);
+    }
+
+    vSemaphoreDelete(tcpip_init_semaphore);
+
     log_info("lwIP TCP/IP initialization completed");
+	err_t err = network_interface_init();
+	if (err != ERR_OK)
+	{
+		log_error("Network interface initialization failed: %d", err);
+	}
+	else
+	{
+		log_info("Network interface initialized successfully");
+	}
+
+	vTaskDelete(NULL);
 }
