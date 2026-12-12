@@ -24,30 +24,62 @@ void HAL_MspInit(void)
 
 void HAL_UART_MspInit(UART_HandleTypeDef *huart)
 {
-	GPIO_InitTypeDef gpio_uart;
-	//Enabling clock
-	__HAL_RCC_USART2_CLK_ENABLE();
-	__HAL_RCC_GPIOA_CLK_ENABLE();
 
-	//configuring GPIO PINs for UART
-	gpio_uart.Alternate = GPIO_AF7_USART2;
-	gpio_uart.Mode = GPIO_MODE_AF_PP;
-	gpio_uart.Pin = GPIO_PIN_2;
-	gpio_uart.Speed = GPIO_SPEED_FREQ_LOW;
-	gpio_uart.Pull = GPIO_NOPULL;
+	if (huart->Instance == USART2)
+	{
+		GPIO_InitTypeDef gpio_uart2 = {0};
 
-	HAL_GPIO_Init(GPIOA, &gpio_uart);
+		//Enabling clock
+		__HAL_RCC_USART2_CLK_ENABLE();
+		__HAL_RCC_GPIOA_CLK_ENABLE();
 
-	gpio_uart.Pin = GPIO_PIN_3;
-	HAL_GPIO_Init(GPIOA, &gpio_uart);
+		//configuring GPIO PINs for UART2
+		gpio_uart2.Alternate = GPIO_AF7_USART2;
+		gpio_uart2.Mode = GPIO_MODE_AF_PP;
+		gpio_uart2.Pin = GPIO_PIN_2;
+		gpio_uart2.Speed = GPIO_SPEED_FREQ_LOW;
+		gpio_uart2.Pull = GPIO_NOPULL;
 
-	//configuring interrupts
-	//set priority
-	HAL_NVIC_SetPriority(USART2_IRQn, 15, 0);
+		HAL_GPIO_Init(GPIOA, &gpio_uart2);
 
-	//enable interrupts
-	HAL_NVIC_EnableIRQ(USART2_IRQn);
+		gpio_uart2.Pin = GPIO_PIN_3;
+		HAL_GPIO_Init(GPIOA, &gpio_uart2);
 
+		//configuring interrupts
+		//set priority
+		HAL_NVIC_SetPriority(USART2_IRQn, 15, 0);
+		HAL_NVIC_EnableIRQ(USART2_IRQn);
+
+	}
+
+	else if (huart->Instance == UART4)
+	{
+		//UART4 is used for communication with the ESP32
+		GPIO_InitTypeDef gpio_uart4 = {0};
+
+		//Enabling clock
+		__HAL_RCC_UART4_CLK_ENABLE();
+		__HAL_RCC_GPIOC_CLK_ENABLE();
+
+		//configuring GPIO PINs for UART4
+		gpio_uart4.Alternate = GPIO_AF8_UART4;
+		gpio_uart4.Mode = GPIO_MODE_AF_PP;
+		gpio_uart4.Pin = GPIO_PIN_10; //TX
+		gpio_uart4.Speed = GPIO_SPEED_FREQ_LOW;
+		gpio_uart4.Pull = GPIO_NOPULL;
+
+		HAL_GPIO_Init(GPIOC, &gpio_uart4);
+
+		gpio_uart4.Pin = GPIO_PIN_11; //RX
+		HAL_GPIO_Init(GPIOC, &gpio_uart4);
+
+		
+		//configuring interrupts
+		//set priority
+		HAL_NVIC_SetPriority(UART4_IRQn, 15, 0);
+		HAL_NVIC_EnableIRQ(UART4_IRQn);
+	}
+	
 }
 
 void HAL_ADC_MspInit(ADC_HandleTypeDef *hadc)

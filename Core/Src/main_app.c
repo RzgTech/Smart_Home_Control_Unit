@@ -21,15 +21,22 @@
 #define LOW_POWER_MODE TRUE
 
 extern UART_HandleTypeDef huart2;
+extern UART_HandleTypeDef huart4;
 extern uint8_t system_mode;
 extern cli_t cli;
+stm_esp_uart_t stm_esp_uart = {
+		.count = 0,
+		.overflow = FALSE
+};
 QueueHandle_t logQueue; 
 QueueHandle_t sensorQueue;
 QueueHandle_t rx_uartQueue;
+QueueHandle_t stm_esp_uartQueue;
 void sensor_task(void *pvParameters);
 void control_task(void *pvParameters);
 void cli_task(void *pvParameters);
 void logger_task(void *pvParameters);
+void stm_esp_uart_test_task(void *pvParameters);
 
 int main(void)
 {
@@ -37,8 +44,9 @@ int main(void)
 	rx_uartQueue = xQueueCreate(DATA_BUFFER_SIZE, sizeof(uint8_t));
     sensorQueue = xQueueCreate(10, sizeof(SensorData_t));
 	logQueue = xQueueCreate(LOG_QUEUE_LENGTH, LOG_MESSAGE_MAX_LEN);
+	stm_esp_uartQueue = xQueueCreate(STM_ESP_QUE_LENGTH, sizeof(uint8_t));
 
-    if (rx_uartQueue == NULL || sensorQueue == NULL || logQueue == NULL)
+    if (rx_uartQueue == NULL || sensorQueue == NULL || logQueue == NULL || stm_esp_uartQueue == NULL)
     {
         Error_handler();
     }
@@ -97,6 +105,18 @@ int main(void)
 		512,
 		NULL,
 		2,
+		NULL
+	) != pdPASS)
+	{
+		Error_handler();
+	}
+
+	if (xTaskCreate(
+		stm_esp_uart_test_task,
+		"STM-ESP UART Test",
+		512,
+		NULL,
+		1,
 		NULL
 	) != pdPASS)
 	{
@@ -305,4 +325,55 @@ void logger_task(void *pvParameters)
 		}
 	}
 
+}
+
+void stm_esp_uart_test_task(void *pvParameters)
+{
+	uint8_t esp_received_byte;
+	while(1)
+	{
+		if (xQueueReceive(stm_esp_uartQueue, &esp_received_byte, portMAX_DELAY) == pdPASS)
+		{
+			if (stm_esp_uart.overflow)
+			{
+				if (esp_received_byte == '\n')
+				{
+					stm_esp_uart.overflow = FALSE;
+					stm_esp_uart.count = 0;
+					memset(stm_esp_uart.data_buffer, 0, STM_ESP_MESSAGE_MAX_LEN);
+
+					log_error("Input too long!");
+				}
+
+				continue;  // Discard the byte and continue to the next iteration
+			}
+
+			if (esp_received_byte == '\n')
+			{
+				static uint32_t message_count = 0;
+
+				message_count++;
+
+				log_info("ESP32 message received: %lu", message_count);
+
+				stm_esp_uart.data_buffer[stm_esp_uart.count] = '\0';
+				log_info("Received from ESP32: %s",
+					 stm_esp_uart.data_buffer);
+				stm_esp_uart.count = 0;
+				memset(stm_esp_uart.data_buffer, 0, STM_ESP_MESSAGE_MAX_LEN);
+			}
+
+			else if (stm_esp_uart.count < STM_ESP_MESSAGE_MAX_LEN - 1)  //check for buffer overflow
+			{
+				stm_esp_uart.data_buffer[stm_esp_uart.count++] = esp_received_byte;
+			}
+
+			else
+			{
+				// Buffer is full, start discarding until Enter
+				stm_esp_uart.overflow = TRUE;
+			}
+		}
+
+	}
 }

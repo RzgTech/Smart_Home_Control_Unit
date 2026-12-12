@@ -14,6 +14,7 @@
 
 extern const char *system_mode_str[];
 UART_HandleTypeDef huart2;
+UART_HandleTypeDef huart4;
 ADC_HandleTypeDef hadc1;
 TIM_HandleTypeDef htim6;
 TIM_HandleTypeDef htim2;
@@ -21,6 +22,7 @@ RTC_HandleTypeDef hrtc;
 uint8_t system_mode;
 
 uint8_t recv_data = 0;
+uint8_t stm_esp_data = 0;
 
 void system_Init(void)
 {
@@ -32,6 +34,7 @@ void system_Init(void)
 	TIM6_init();
 	TIM2_init();
 	UART_Init();
+	UART4_Init();
 	ADC_Init();
 	RTC_Init();
 	//log_info("system is successfully initialized");
@@ -155,6 +158,7 @@ void SystemClock_Config(uint8_t frequency)
 
 }
 
+//this function initializes UART2 for communication with the PC(logging and cli)
 void UART_Init(void)
 {
 	huart2.Instance = USART2;
@@ -165,6 +169,7 @@ void UART_Init(void)
 	huart2.Init.WordLength = UART_WORDLENGTH_8B;
 	huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
 
+
 	if (HAL_UART_Init(&huart2) != HAL_OK)
 	{
 		Error_handler();
@@ -173,6 +178,26 @@ void UART_Init(void)
 	HAL_UART_Receive_IT(&huart2, &recv_data, 1);
 
 }
+
+//this function initializes UART4 for communication with the ESP32 module
+void UART4_Init(void)
+{
+	huart4.Instance = UART4;
+	huart4.Init.BaudRate = 115200;
+	huart4.Init.Mode = UART_MODE_TX_RX;
+	huart4.Init.Parity = UART_PARITY_NONE;
+	huart4.Init.StopBits = UART_STOPBITS_1;
+	huart4.Init.WordLength = UART_WORDLENGTH_8B;
+	huart4.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+
+	if (HAL_UART_Init(&huart4) != HAL_OK)
+	{
+		Error_handler();
+	}
+
+	HAL_UART_Receive_IT(&huart4, &stm_esp_data, 1);
+}
+
 
 void ADC_Init(void)
 {

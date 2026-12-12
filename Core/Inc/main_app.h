@@ -18,6 +18,8 @@
 #include <stdarg.h>
 
 #define DATA_BUFFER_SIZE			100
+#define STM_ESP_QUE_LENGTH			10
+#define STM_ESP_MESSAGE_MAX_LEN		100
 
 #define FALSE	0
 #define TRUE	1
@@ -66,6 +68,13 @@ typedef struct
     } data;
 
 } SensorData_t;
+
+typedef struct
+{
+	uint8_t overflow;
+	uint8_t count;
+	uint8_t data_buffer[STM_ESP_MESSAGE_MAX_LEN];
+} stm_esp_uart_t;
 
 void welcome_task(void);
 
