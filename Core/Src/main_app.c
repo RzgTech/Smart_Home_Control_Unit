@@ -361,6 +361,8 @@ void stm_esp_uart_test_task(void *pvParameters)
 					 stm_esp_uart.data_buffer);
 				stm_esp_uart.count = 0;
 				memset(stm_esp_uart.data_buffer, 0, STM_ESP_MESSAGE_MAX_LEN);
+				char* response = "Message received by STM32\r\n";
+				HAL_UART_Transmit(&huart4, (uint8_t *)response, strlen(response), HAL_MAX_DELAY);
 			}
 
 			else if (stm_esp_uart.count < STM_ESP_MESSAGE_MAX_LEN - 1)  //check for buffer overflow
