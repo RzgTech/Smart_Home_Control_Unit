@@ -17,3 +17,10 @@
 *.xml
 *.version
 *.cyclo
+Debug/Core/Src/it.cyclo
+Debug/Core/Src/light_relay.cyclo
+Debug/Core/Src/logger.cyclo
+Debug/Core/Src/uart_receiver.cyclo
+Debug/Core/Src/main_app.cyclo
+Debug/Core/Src/msp.cyclo
+Debug/Core/Src/system_config.cyclo
