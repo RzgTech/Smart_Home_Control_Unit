@@ -5,10 +5,6 @@
 
 extern UART_HandleTypeDef huart4;
 extern QueueHandle_t uartXQueue;
-uartX_t uartX_data_st = {
-		.count = 0,
-		.overflow = FALSE
-};
 
 communication_status_t uartX_receive(uint8_t *data, TickType_t timeout)
 {

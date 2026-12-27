@@ -1,5 +1,6 @@
 #include "communication_manager.h"
 #include "logger.h"
+#include "protocol.h"
 
 communication_status_t communication_manager_init(transport_interface_t *I_transport)
 {
@@ -25,14 +26,16 @@ void communication_manager_task(void *pvParameters)
     transport_interface_t *transport = (transport_interface_t *)pvParameters;
     while (1)
     {
-        UBaseType_t remaining_stack = uxTaskGetStackHighWaterMark(NULL);
-        log_info("Communication manager remaining stack: %lu", (unsigned long)remaining_stack);
 
         if (transport->receive(&recv_data, portMAX_DELAY) == COMMUNICATION_OK)
         {
-            log_info("UARTX received byte: %d", recv_data);
-            transport->send((const uint8_t *)"This is C Manager!\n", sizeof("This is C Manager!\n") - 1, portMAX_DELAY);
-
+            //log_info("UARTX received byte: %d", recv_data);
+            if (messageX_construction(recv_data) == MESSAGEX_COMPLETE)
+            {
+                transport->send((const uint8_t *)"This is C Manager!\n", sizeof("This is C Manager!\n") - 1, portMAX_DELAY);
+                // UBaseType_t remaining_stack = uxTaskGetStackHighWaterMark(NULL);
+                // log_info("Communication manager remaining stack: %lu", (unsigned long)remaining_stack);
+            }
         }
         else
         {
