@@ -22,7 +22,7 @@ RTC_HandleTypeDef hrtc;
 uint8_t system_mode;
 
 uint8_t recv_data = 0;
-uint8_t stm_esp_data = 0;
+uint8_t uartX_data = 0;
 
 void system_Init(void)
 {
@@ -179,7 +179,7 @@ void UART_Init(void)
 
 }
 
-//this function initializes UART4 for communication with the ESP32 module
+//this function initializes UART4 for communication with the wifi module
 void UART4_Init(void)
 {
 	huart4.Instance = UART4;
@@ -195,7 +195,7 @@ void UART4_Init(void)
 		Error_handler();
 	}
 
-	HAL_UART_Receive_IT(&huart4, &stm_esp_data, 1);
+	HAL_UART_Receive_IT(&huart4, &uartX_data, 1);
 }
 
 

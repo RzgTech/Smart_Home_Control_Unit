@@ -52,7 +52,10 @@ static void log_message(const log_level_t level, const char* format, va_list arg
              timestamp,
 			 in_message);
 
-	xQueueSend(logQueue, log_message, portMAX_DELAY);
+	if (xQueueSend(logQueue, log_message, portMAX_DELAY) != pdPASS)
+	{
+		Error_handler();
+	}
 
 }
 

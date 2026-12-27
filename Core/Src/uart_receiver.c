@@ -13,9 +13,9 @@ void buffer_cleaner(uint8_t* buffer);
 extern UART_HandleTypeDef huart2;
 extern UART_HandleTypeDef huart4;
 extern uint8_t recv_data;
-extern uint8_t stm_esp_data;
+extern uint8_t uartX_data;
 extern QueueHandle_t rx_uartQueue;
-extern QueueHandle_t stm_esp_uartQueue;
+extern QueueHandle_t uartXQueue;
 cli_t cli = {
 		.count = 0,
 		.overflow = FALSE,
@@ -47,16 +47,16 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 	{
 		BaseType_t xHigherPriorityTaskWoken = pdFALSE;
 
-		uint8_t received_byte = stm_esp_data;
+		uint8_t received_byte = uartX_data;
 
-		HAL_StatusTypeDef status = HAL_UART_Receive_IT(&huart4, &stm_esp_data, 1);
+		HAL_StatusTypeDef status = HAL_UART_Receive_IT(&huart4, &uartX_data, 1);
 		if (status != HAL_OK)
 		{
 			Error_handler();
 		}
 
 		xQueueSendFromISR(
-			stm_esp_uartQueue,
+			uartXQueue,
 			&received_byte,
 			&xHigherPriorityTaskWoken
 		);

@@ -24,3 +24,14 @@ Debug/Core/Src/uart_receiver.cyclo
 Debug/Core/Src/main_app.cyclo
 Debug/Core/Src/msp.cyclo
 Debug/Core/Src/system_config.cyclo
+Debug/makefile
+Debug/sources.mk
+Debug/Core/Src/it.cyclo
+Debug/Core/Src/light_relay.cyclo
+Debug/Core/Src/logger.cyclo
+Debug/Core/Src/main_app.cyclo
+Debug/Core/Src/msp.cyclo
+Debug/Core/Src/subdir.mk
+Debug/Core/Src/system_config.cyclo
+Debug/Core/Src/uart_receiver.cyclo
+Debug/Drivers/STM32F4xx_HAL_Driver/Src/subdir.mk

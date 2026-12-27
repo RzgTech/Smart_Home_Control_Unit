@@ -18,6 +18,7 @@
 
 void SystemClock_Config(uint8_t frequency);
 void UART_Init(void);
+void UART4_Init(void);
 void ADC_Init(void);
 void TIM6_init(void);
 void TIM2_init(void);

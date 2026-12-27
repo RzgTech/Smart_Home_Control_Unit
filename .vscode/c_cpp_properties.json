@@ -8,7 +8,10 @@
                 "${workspaceFolder}/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy",
                 "${workspaceFolder}/Drivers/CMSIS/Device/ST/STM32F4xx/Include",
                 "${workspaceFolder}/Drivers/CMSIS/Include",
-                "${workspaceFolder}/Core/ThirdParty/**"
+                "${workspaceFolder}/Core/ThirdParty/**",
+                "${workspaceFolder}/Core/communication/transport",
+                "${workspaceFolder}/Core/communication/transport/uart/include",
+                "${workspaceFolder}/Core/communication/communication_manager"
             ],
             "defines": [
                 "USE_HAL_DRIVER",
